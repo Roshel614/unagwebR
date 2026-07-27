@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trazabilidad & Exportación - Móvil</title>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            margin: 0;
+            padding: 10px;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .mobile-card {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            max-width: 500px;
+            margin: 0 auto;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Banner de Encabezado Móvil */
+        .header {
+            background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
+            color: #ffffff;
+            padding: 20px 16px;
+            text-align: left;
+        }
+
+        h1 {
+            margin: 0 0 4px 0;
+            font-size: 18px;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            color: #a7f3d0;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        /* Contenedor flexible para Meta Data + Logo UNAG */
+        .meta-container {
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 10px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .meta-list {
+            font-size: 11px;
+            line-height: 1.6;
+            color: #ecfdf5;
+            flex: 1;
+            min-width: 0; /* Permite que el texto se ajuste sin empujar el logo */
+        }
+
+        /* Logo UNAG - Estilo Apaisado (Largo y poco alto) */
+        .unag-logo {
+            width: 200px;          /* Muy ancho horizontalmente */
+            height: 60px;          /* Poco alto para verse delgado/plano */
+            object-fit: contain;   /* Mantiene la nitidez */
+            background: #ffffff;
+            padding: 3px 8px;       /* Relleno más horizontal */
+            border-radius: 6px;
+            display: block;
+        }
+
+        /* Secciones */
+        .content {
+            padding: 16px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #064e3b;
+            border-bottom: 2px solid #a7f3d0;
+            padding-bottom: 4px;
+            margin-top: 20px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .section-title:first-child {
+            margin-top: 0;
+        }
+
+        /* Tarjetas de Información */
+        .info-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .info-item {
+            margin-bottom: 8px;
+        }
+
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            color: #64748b;
+            font-weight: 700;
+            display: block;
+        }
+
+        .info-value {
+            font-size: 13px;
+            color: #0f172a;
+            font-weight: 600;
+        }
+
+        /* Badges de Normativa */
+        .pills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .pill {
+            background-color: #ecfdf5;
+            color: #047857;
+            border: 1px solid #a7f3d0;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* Flujo de Trazabilidad Horizontal */
+        .flow-scroll {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .flow-step-mobile {
+            flex: 0 0 110px;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 8px;
+            text-align: center;
+            font-size: 10px;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        /* Timeline Móvil */
+        .timeline {
+            position: relative;
+            padding-left: 16px;
+            border-left: 2px solid #10b981;
+            margin: 10px 0;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -22px;
+            top: 2px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #10b981;
+            border: 2px solid #ffffff;
+        }
+
+        .timeline-date {
+            background-color: #064e3b;
+            color: #ffffff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+
+        .timeline-title {
+            font-weight: 700;
+            font-size: 13px;
+            color: #0f172a;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .timeline-body {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 12px;
+            color: #334155;
+        }
+
+        .timeline-body ul {
+            margin: 4px 0 0 0;
+            padding-left: 16px;
+        }
+
+        /* Líneas de Producción */
+        .line-card {
+            border-left: 4px solid #059669;
+            background: #ffffff;
+            border-radius: 6px;
+            padding: 8px;
+            margin-top: 8px;
+            border-top: 1px solid #e2e8f0;
+            border-right: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .line-card.pickled {
+            border-left-color: #d97706;
+        }
+
+        /* Tablas Adaptables */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin-bottom: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+        }
+
+        th {
+            background-color: #064e3b;
+            color: #ffffff;
+            text-align: left;
+            padding: 8px 6px;
+            font-size: 10px;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 8px 6px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #334155;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .total-row td {
+            font-weight: 700;
+            background-color: #ecfdf5;
+            color: #064e3b;
+        }
+
+        .callout {
+            background-color: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 10px 12px;
+            border-radius: 0 8px 8px 0;
+            margin: 12px 0;
+            font-size: 11px;
+            color: #1e40af;
+        }
+
+        .badge-status {
+            background-color: #dcfce7;
+            color: #15803d;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 10px;
+        }
+
+        .footer {
+            background-color: #f1f5f9;
+            border-top: 1px solid #e2e8f0;
+            padding: 14px;
+            text-align: center;
+            font-size: 10px;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+<div class="mobile-card">
+    <!-- Header Móvil -->
+    <div class="header">
+        <h1>Exportaciones del Valle S. de R.L.</h1>
+        <div class="subtitle">Sistema Digital de Trazabilidad y Calidad Agroexportadora</div>
+
+        <!-- Información con Logo UNAG Horizontal y Plano (Primer logo eliminado) -->
+        <div class="meta-container">
+            <div class="meta-list">
+                <div><strong>Lote TLC:</strong> ET-MAR-20262815-001</div>
+                <div><strong>Origen:</strong> Aldea El Edén, Comayagua</div>
+                <div><strong>Variedades:</strong> Ashley, Braga, Poinsett</div>
+                <div><strong>Estatus:</strong> <span class="badge-status">VALIDADO</span></div>
+            </div>
+            <div>
+                <img src="https://sen.ine.gob.hn/archivos_sen/Instituciones/115/logo_institucion/115.png" alt="UNAG Logo" class="unag-logo">
+            </div>
+        </div>
+    </div>
+
+    <div class="content">
+
+        <!-- 1. Ficha Técnica -->
+        <div class="section-title">1. Datos de Exportación</div>
+        
+        <div class="info-card">
+            <div class="info-item">
+                <span class="info-label">Exportador / Finca</span>
+                <span class="info-value">Exportaciones del Valle S. de R.L.</span>
+                <div style="font-size: 11px; color: #64748b;">Valle de Comayagua (1 Ha)</div>
+            </div>
+            <div class="info-item" style="margin-top: 8px;">
+                <span class="info-label">Contacto</span>
+                <span class="info-value">contacto@exportacionesdelvalle.hn</span>
+                <div style="font-size: 11px; color: #64748b;">Tel: +504 2772-0000</div>
+            </div>
+            <div class="info-item" style="margin-top: 8px;">
+                <span class="info-label">Incoterm & Agente Destino</span>
+                <span class="info-value">CIF Montreal</span>
+                <div style="font-size: 11px; color: #64748b;">Agro Customs Canada Inc.</div>
+            </div>
+        </div>
+
+        <div class="pills-container">
+            <span class="pill">✔ BPA</span>
+            <span class="pill">✔ BPM</span>
+            <span class="pill">✔ HACCP</span>
+            <span class="pill">✔ SFCR Compliant</span>
+            <span class="pill">✔ Trazabilidad GS1</span>
+        </div>
+
+        <!-- 2. Cadena de Trazabilidad -->
+        <div class="section-title">2. Cadena de Trazabilidad</div>
+        <p style="font-size: 11px; color: #64748b; margin-top:-6px;">Desliza horizontalmente para ver el flujo completo:</p>
+        
+        <div class="flow-scroll">
+            <div class="flow-step-mobile">1. SIEMBRA<br><span style="font-weight:normal;">Finca El Edén</span></div>
+            <div class="flow-step-mobile">2. LAVADO<br><span style="font-weight:normal;">Planta Comayagua</span></div>
+            <div class="flow-step-mobile">3. PROCESO<br><span style="font-weight:normal;">Líneas 1 y 2</span></div>
+            <div class="flow-step-mobile">4. FRÍO / SECADERO<br><span style="font-weight:normal;">Control Temp.</span></div>
+            <div class="flow-step-mobile">5. MARÍTIMO<br><span style="font-weight:normal;">Pt. Cortés &rarr; Mtl</span></div>
+            <div class="flow-step-mobile">6. ENTREGA<br><span style="font-weight:normal;">Clientes Canadá</span></div>
+        </div>
+
+        <!-- 3. Bitácora Cronológica -->
+        <div class="section-title">3. Bitácora Operativa</div>
+
+        <div class="timeline">
+            <!-- Evento 1 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <span class="timeline-date">15/OCT/2026 – 5:30 AM</span>
+                <span class="timeline-title">🌱 Cosecha Selectiva</span>
+                <div class="timeline-body">
+                    Cosecha manual de pepino en Finca El Edén. Selección por tamaño, color y madurez para exportación.
+                </div>
+            </div>
+
+            <!-- Evento 2 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <span class="timeline-date">15/OCT/2026 – 10:00 AM</span>
+                <span class="timeline-title">🧼 Recepción e Inocuidad</span>
+                <div class="timeline-body">
+                    Ingreso a planta, lavado con agua potable y desinfección clorada autorizada por la norma SFCR.
+                </div>
+            </div>
+
+            <!-- Evento 3 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <span class="timeline-date">15/OCT/2026 – 1:00 PM</span>
+                <span class="timeline-title">🏭 Procesamiento por Líneas</span>
+                <div class="timeline-body">
+                    <div class="line-card">
+                        <strong>🥒 Línea 1: Fresco (Commodity)</strong>
+                        <ul>
+                            <li>Empaque en cajas de 25 lbs.</li>
+                            <li>Ingreso a Cuarto Frío (10°C - 12°C).</li>
+                        </ul>
+                    </div>
+                    <div class="line-card pickled">
+                        <strong>🫙 Línea 2: Encurtido</strong>
+                        <ul>
+                            <li>Preparación en salmuera/vinagre.</li>
+                            <li>Sellado hermético y pasteurización.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Evento 4 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <span class="timeline-date">16/OCT/2026 – 6:00 AM</span>
+                <span class="timeline-title">🚚 Carga y Despacho</span>
+                <div class="timeline-body">
+                    Carga en contenedor <strong>Reefer 40' HC</strong> (Fresco) y contenedor <strong>Dry 40' HC</strong> (Encurtido) hacia Puerto Cortés.
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Ruta Logística -->
+        <div class="section-title">4. Ruta Logística</div>
+        <div class="info-card">
+            <div class="info-item">
+                <span class="info-label">Puerto Salida & Arrival</span>
+                <span class="info-value">Puerto Cortés 🇭🇳 &rarr; Montreal 🇨🇦</span>
+            </div>
+            <div class="info-item" style="margin-top: 6px;">
+                <span class="info-label">Tránsito Marítimo</span>
+                <span class="info-value">8 a 10 Días estimado</span>
+            </div>
+        </div>
+
+        <!-- 5. Distribución de Carga -->
+        <div class="section-title">5. Clientes Destino</div>
+        
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Prod.</th>
+                        <th>Vol.</th>
+                        <th>%</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Fresh City Farms</strong> (Montreal)</td>
+                        <td>Fresco</td>
+                        <td>12k lbs</td>
+                        <td>34.3%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ontario Fresh</strong> (Toronto)</td>
+                        <td>Fresco</td>
+                        <td>12k lbs</td>
+                        <td>34.3%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Green Valley</strong> (Ottawa)</td>
+                        <td>Encurtido</td>
+                        <td>11k lbs</td>
+                        <td>31.4%</td>
+                    </tr>
+                    <tr class="total-row">
+                        <td colspan="2"><strong>TOTAL</strong></td>
+                        <td><strong>35k lbs</strong></td>
+                        <td><strong>100%</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 6. Costos Estimados CIF -->
+        <div class="section-title">6. Simulación Financiera (CIF)</div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rubro</th>
+                        <th>Fresco</th>
+                        <th>Encurtido</th>
+                        <th>Total USD</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Producción EXW</td>
+                        <td>$9,600</td>
+                        <td>$11,500</td>
+                        <td>$21,100</td>
+                    </tr>
+                    <tr>
+                        <td>Flete Terrestre</td>
+                        <td>$850</td>
+                        <td>$750</td>
+                        <td>$1,600</td>
+                    </tr>
+                    <tr>
+                        <td>Aduana/SENASA</td>
+                        <td>$450</td>
+                        <td>$400</td>
+                        <td>$850</td>
+                    </tr>
+                    <tr>
+                        <td>Flete Marítimo</td>
+                        <td>$4,200</td>
+                        <td>$2,800</td>
+                        <td>$7,000</td>
+                    </tr>
+                    <tr>
+                        <td>Seguro Carga</td>
+                        <td>$280</td>
+                        <td>$210</td>
+                        <td>$490</td>
+                    </tr>
+                    <tr class="total-row">
+                        <td colspan="3"><strong>TOTAL CIF MONTREAL</strong></td>
+                        <td><strong>$31,040</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="callout">
+            <strong>📌 Beneficio Arancelario TLC:</strong> Arancel del <strong>0% (Duty Free)</strong> mediante Certificado de Origen oficial de Honduras.
+        </div>
+
+    </div>
+
+    <!-- Footer Móvil -->
+    <div class="footer">
+        <strong>EXPORTACIONES DEL VALLE S. DE R.L.</strong><br>
+        Sistema Digital de Trazabilidad (Honduras &rarr; Canadá)
+    </div>
+</div>
+
+</body>
+</html>
